@@ -243,7 +243,7 @@ public interface CriteriaBuilder {
     CriteriaQuery<?> createQuery(@Nonnull String jpql);
 
     /**
-     * Create a {@link CriteriaQuery} object which selects
+     * Create a {@link CriteriaQuery} object which initially selects
      * instances of the given entity class, as restricted,
      * ordered, or otherwise customized by the given function.
      * <p>
@@ -272,8 +272,11 @@ public interface CriteriaBuilder {
      * <p>
      * Since the function receives everything it needs as arguments,
      * it may be declared independently of any particular query and
-     * reused, and functions may be combined using
-     * {@link BiConsumer#andThen(BiConsumer)}.
+     * reused. Functions combined using
+     * {@link BiConsumer#andThen(BiConsumer)} are applied in sequence,
+     * with the usual semantics of the methods of {@code CriteriaQuery}.
+     * For example, a call to {@code where()} replaces any restriction
+     * specified by an earlier function.
      *
      * @param entityClass The entity class which is the root and
      *                    result type of the query

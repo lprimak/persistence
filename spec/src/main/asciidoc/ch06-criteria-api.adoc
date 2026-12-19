@@ -1822,7 +1822,8 @@ executable `TypedQuery` object (or, in the case of `CriteriaUpdate` and
 the query execution methods of the `TypedQuery` or `Query` interface.
 
 Alternatively, the `executeIn` method of
-`CriteriaQuery` may be passed the `EntityManager` to create the
+`CriteriaQuery` may be passed an `EntityHandler`, that is, an
+`EntityManager` or `EntityAgent`, to create the
 executable `TypedQuery` object, which allows a query to be created,
 customized, and executed in one expression.
 
